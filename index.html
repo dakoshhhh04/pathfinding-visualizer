@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pathfinding Visualizer</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <h1>Pathfinding Visualizer</h1>
+        <p class="subtitle">Design &amp; Analysis of Algorithms · Interactive Grid Explorer</p>
+      </div>
+
+      <div class="controls">
+        <label class="control-group">
+          <span>Algorithm</span>
+          <select id="algorithm-select">
+            <option value="bfs">BFS (Shortest Unweighted)</option>
+            <option value="dijkstra">Dijkstra's Algorithm</option>
+            <option value="astar">A* Search (Manhattan)</option>
+            <option value="dfs">DFS (Depth-First)</option>
+          </select>
+        </label>
+
+        <label class="control-group">
+          <span>Speed</span>
+          <select id="speed-select">
+            <option value="6">Fast</option>
+            <option value="18" selected>Medium</option>
+            <option value="42">Slow</option>
+          </select>
+        </label>
+
+        <button id="visualize-btn" class="btn btn-primary">Visualize</button>
+        <button id="maze-btn" class="btn">Random Maze</button>
+        <button id="walls-btn" class="btn">Random Walls</button>
+        <button id="clear-path-btn" class="btn">Clear Path</button>
+        <button id="clear-board-btn" class="btn btn-danger">Clear Board</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="info-bar">
+        <div class="legend">
+          <span class="legend-item"><i class="swatch start"></i> Start (drag)</span>
+          <span class="legend-item"><i class="swatch end"></i> Target (drag)</span>
+          <span class="legend-item"><i class="swatch wall"></i> Wall (click/drag)</span>
+          <span class="legend-item"><i class="swatch visited"></i> Visited</span>
+          <span class="legend-item"><i class="swatch path"></i> Path</span>
+        </div>
+
+        <div class="stats" aria-live="polite">
+          <span>Visited: <strong id="stat-visited">0</strong></span>
+          <span>Path Length: <strong id="stat-path">0</strong></span>
+          <span>Compute Time: <strong id="stat-time">0 ms</strong></span>
+          <span id="stat-status" class="status-badge">Ready</span>
+        </div>
+      </section>
+
+      <section class="grid-wrapper">
+        <div id="grid" class="grid" role="grid" aria-label="Pathfinding grid"></div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
